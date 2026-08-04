@@ -1,9 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
-/// The app's round "medallion" badge. Loads
-/// `assets/images/app_badge.png` if it's bundled, otherwise falls
-/// back to a [CustomPainter] reproduction. Sized by [size].
+/// The app's round "medallion" badge, rendered without external assets.
 class AppBadge extends StatelessWidget {
   final double size;
   const AppBadge({super.key, this.size = 96});
@@ -14,15 +12,9 @@ class AppBadge extends StatelessWidget {
       child: SizedBox(
         width: size,
         height: size,
-        child: Image.asset(
-          'assets/images/app_badge.png',
-          width: size,
-          height: size,
-          fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => CustomPaint(
-            size: Size(size, size),
-            painter: _AppBadgePainter(),
-          ),
+        child: CustomPaint(
+          size: Size(size, size),
+          painter: _AppBadgePainter(),
         ),
       ),
     );
@@ -68,7 +60,8 @@ class _AppBadgePainter extends CustomPainter {
 
     // 3. City silhouette at the top — clip to the inner disc so
     //    the buildings don't bleed past the rim.
-    final skyPath = Path()..addOval(Rect.fromCircle(center: center, radius: discR));
+    final skyPath = Path()
+      ..addOval(Rect.fromCircle(center: center, radius: discR));
     canvas.save();
     canvas.clipPath(skyPath);
 
@@ -127,7 +120,8 @@ class _AppBadgePainter extends CustomPainter {
       ),
       textDirection: TextDirection.ltr,
     )..layout(maxWidth: size.width * 0.95);
-    tp1.paint(canvas, Offset(center.dx - tp1.width / 2, center.dy + discR * 0.62));
+    tp1.paint(
+        canvas, Offset(center.dx - tp1.width / 2, center.dy + discR * 0.62));
 
     final tp2 = TextPainter(
       text: TextSpan(
@@ -141,7 +135,8 @@ class _AppBadgePainter extends CustomPainter {
       ),
       textDirection: TextDirection.ltr,
     )..layout(maxWidth: size.width * 0.95);
-    tp2.paint(canvas, Offset(center.dx - tp2.width / 2, center.dy + discR * 0.80));
+    tp2.paint(
+        canvas, Offset(center.dx - tp2.width / 2, center.dy + discR * 0.80));
   }
 
   void _drawLeaf(Canvas canvas, Offset c, double s, Paint p, double rot) {

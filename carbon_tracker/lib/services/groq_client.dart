@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import '../config/groq_key.dart';
+const String groqApiKey = String.fromEnvironment('GROQ_API_KEY');
 
 /// Direct, dependency-free HTTP client for the Groq Chat Completions
 /// API. Free tier: ~30 requests/minute, ~14,400/day for
@@ -42,6 +42,10 @@ class GroqClient {
     int maxTokens = 400,
     Duration timeout = const Duration(seconds: 15),
   }) async {
+    // The AI coach remains useful through its local fallback when no optional
+    // Groq key was supplied at build time.
+    if (apiKey.trim().isEmpty) return null;
+
     try {
       final body = jsonEncode({
         'model': model,
