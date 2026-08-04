@@ -1,0 +1,24 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "carbon-tracker-43771",
+          "appId": "1:213401898522:android:1a6e2d20ef5599a8474ba3",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "carbon-tracker-43771",
+          "configurations": {
+            "android": "1:213401898522:android:1a6e2d20ef5599a8474ba3"
+          }
+        }
+      }
+    }
+  }
+}

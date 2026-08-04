@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "213401898522",
+    "project_id": "carbon-tracker-43771",
+    "storage_bucket": "carbon-tracker-43771.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:213401898522:android:1a6e2d20ef5599a8474ba3",
+        "android_client_info": {
+          "package_name": "com.example.carbon_tracker"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "213401898522-jqmbgilpnclu0di2955kds1tlua63635.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.carbon_tracker",
+            "certificate_hash": "26e4910c0bd405814631d7d9e4c87edf8aacb984"
+          }
+        },
+        {
+          "client_id": "213401898522-n38g6l8rrep49mrfrsjdj45pp274k3fo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRNYdrZqs8jf2L7zGxi2WcuL6ofw0WrQg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "213401898522-n38g6l8rrep49mrfrsjdj45pp274k3fo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
