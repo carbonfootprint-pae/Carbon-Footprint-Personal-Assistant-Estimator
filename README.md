@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
+# Carbon Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal carbon-footprint assistant. Track daily transport,
+food, and energy emissions, and get personalised tips from an
+LLM-backed AI Coach.
 
-Currently, two official plugins are available:
+## Repository layout
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+.
+├── carbon_tracker/                # Flutter app source + tests
+│   ├── lib/                        # Dart code (UI, services, models)
+│   ├── android/                    # Android shell + launcher icon
+│   ├── ios/                        # iOS shell (not configured)
+│   ├── assets/                     # App badge image, future assets
+│   ├── docs/superpowers/           # Design specs + implementation plans
+│   ├── test/                       # 124 unit + widget tests
+│   ├── pubspec.yaml                # Flutter 3.44+ / Dart 3.x
+│   ├── README.md                   # Full project README — read this
+│   └── SETUP_FIREBASE.md           # Backend configuration
+├── Carbon Footprint TW.docx        # Initial project write-up
+├── FYP Prop Final.pdf              # Final-year project proposal
+└── FYP Logo FINAL.png              # Project logo artwork
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## What this is
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+A real Android app, built end-to-end in Flutter. The user-facing
+features:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- **Daily Log** with a category-driven transport picker. Cars have
+  4 sub-modes (Petrol AC Off, Petrol AC On, Hybrid, Electric).
+  Carbon footprint is divided among passengers.
+- **Extra Inputs** for monthly home energy (electricity + gas)
+  and occasional flights.
+- **Achievements** that unlock automatically: first daily log,
+  7- and 30-day streaks, the Eco Hero badge for 14 consecutive
+  low-carbon days.
+- **Progress Charts**: daily line (7 days), weekly bar (4 weeks),
+  monthly area (12 months). Each panel shows an average kg CO₂
+  and a trend pill ("going up / down / steady").
+- **AI Coach tab** with Groq-API-powered replies that use your
+  last 14 days of logs as context. Falls back to a local rule
+  engine if the API is unreachable.
+
+The Flutter app under `carbon_tracker/` is the deliverable.
+
+## Backend
+
+Firebase project: **`carbon-tracker-43771`**. Shared between the
+project owner and the client (Viewer access on the console).
+
+| Service | Used for |
+|---|---|
+| Firebase Auth | Google + email/password sign-in, email verification |
+| Cloud Firestore | Daily logs, chat messages, achievements, user profile |
+| Groq API | Free-tier LLM for the AI Coach chat |
+
+The Flutter app under `carbon_tracker/` ships with its
+`android/app/google-services.json` already in place — clone,
+`flutter pub get`, `flutter run`. No Firebase setup step needed.
+
+## Status
+
+124 tests passing. Zero analyzer warnings. Release APK builds
+cleanly (~54 MB). Last verified against Flutter 3.44.2 stable,
+Dart 3.x, Android Gradle Plugin (see SETUP_FIREBASE.md for the
+current migration warning).
+
+Sub-projects documented in `carbon_tracker/docs/superpowers/specs/`
+but not yet built:
+
+- `dailyLogs` subcollection for cross-user analytics
+- Cloud Functions for carbon calculation + achievement generation
+- FCM for daily reminders, achievement alerts, weekly summaries
+- Firebase Storage for profile pictures
+
+These are deferred. The specs are there as a roadmap.
+
+## License
+
+MIT.
